@@ -4,6 +4,7 @@ using MediCore_API.Domain.Interfaces.Iservices;
 using MediCore_API.Infrastructure.Data;
 using MediCore_Library.Models.DTOs.DTO_Entities;
 using MediCore_Library.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,7 +25,8 @@ namespace MediCore_API.WebAPI.Controllers
 			this.validate = validate;
 		}
 
-		[HttpGet]
+        [Authorize(Roles = "admin")]
+        [HttpGet]
 		public async Task<ActionResult<List<BillDTO>>> GetAllBills()
 		{
 			var bills = await context.Bills
@@ -33,7 +35,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(bills);
 		}
 
-		[HttpGet("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("{id:Guid}")]
 		public async Task<ActionResult<BillDTO>> GetBill([FromRoute] Guid id)
 		{
 			var bill = await context.Bills
@@ -43,7 +46,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(bill);
 		}
 
-		[HttpGet("patient/{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("patient/{id:Guid}")]
 		public async Task<ActionResult<List<BillDTO>>> GetPatientBills([FromRoute] Guid id)
 		{
 			if (!await context.Patients.AnyAsync(p => p.Id == id)) return NotFound("Patient Not Found");
@@ -63,7 +67,8 @@ namespace MediCore_API.WebAPI.Controllers
             return Ok(bills);
 		}
 
-		[HttpPost]
+        [Authorize(Roles = "admin")]
+        [HttpPost]
 		public async Task<ActionResult> PostBill([FromBody] BillDTO dto)
 		{
 			if (!await context.Appointments.AnyAsync(d => d.Id == dto.AppointmentId)) return NotFound("Appointment Not Found");
@@ -84,7 +89,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Created();
 		}
 
-		[HttpPatch]
+        [Authorize(Roles = "admin")]
+        [HttpPatch]
 		public async Task<ActionResult> PatchBill([FromBody] BillDTO dto)
 		{
 			var bill = await context.Bills.FindAsync(dto.Id);
@@ -98,7 +104,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok();
 		}
 
-		[HttpDelete("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpDelete("{id:Guid}")]
 		public async Task<ActionResult> DeleteBill([FromRoute] Guid id)
 		{
 			var bill = await context.Bills.FindAsync(id);

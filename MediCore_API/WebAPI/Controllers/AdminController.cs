@@ -1,5 +1,6 @@
 ﻿using MediCore_API.Domain.Interfaces.IRepositories;
 using MediCore_Library.Models.DTOs.DTO_Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MediCore_API.WebAPI.Controllers
@@ -8,6 +9,7 @@ namespace MediCore_API.WebAPI.Controllers
     [ApiController]
     public class AdminController(IAdminRepo adminRepo) : ControllerBase
     {
+        [Authorize(Roles = "admin")]
         [HttpGet("count")]
         public async Task<ActionResult<SystemCountsDTO>> GetAllCounts()
         {
@@ -16,6 +18,7 @@ namespace MediCore_API.WebAPI.Controllers
             return Ok();
         }
 
+        [Authorize(Roles = "admin")]
         [HttpGet("salaries")]
         public async Task<ActionResult<TotalSalariesDTO>> GetSalarySums()
         {
@@ -23,6 +26,7 @@ namespace MediCore_API.WebAPI.Controllers
             return Ok();
         }
 
+        [Authorize(Roles = "admin")]
         [HttpGet("user-count")]
         public async Task<ActionResult<int>> GetUserCount()
         {

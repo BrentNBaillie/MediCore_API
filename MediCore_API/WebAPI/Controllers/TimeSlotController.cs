@@ -2,6 +2,7 @@
 using AutoMapper.QueryableExtensions;
 using MediCore_API.Infrastructure.Data;
 using MediCore_Library.Models.DTOs.DTO_Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,7 +22,8 @@ namespace MediCore_API.WebAPI.Controllers
 			this.mapper = mapper;
 		}
 
-		[HttpGet]
+        [Authorize(Roles = "admin")]
+        [HttpGet]
 		public async Task<ActionResult<List<TimeSlotDTO>>> GetAllTimeSlots()
 		{
 			var timeSlots = await context.TimeSlots
@@ -30,7 +32,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok();
 		}
 
-		[HttpGet("schedule/{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("schedule/{id:Guid}")]
 		public async Task<ActionResult<List<TimeSlotDTO>>> GetTimeSlotsBySchedule([FromRoute] Guid id)
 		{
 			var timeSlots = await context.TimeSlots
@@ -40,7 +43,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(timeSlots);
 		}
 
-		[HttpGet("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("{id:Guid}")]
 		public async Task<ActionResult<TimeSlotDTO>> GetTimeSlot([FromRoute] Guid id)
 		{
 			var timeSlot = await context.TimeSlots
@@ -50,7 +54,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(timeSlot);
 		}
 
-		[HttpGet("doctor/{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("doctor/{id:Guid}")]
 		public async Task<ActionResult<List<TimeSlotDTO>>> GetTimeSlotByDoctor([FromRoute] Guid id)
 		{
 			var timeSlots = await context.TimeSlots
@@ -61,7 +66,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(timeSlots);
 		}
 
-		[HttpPatch("update/{id:Guid}/is-available/{isAvailable:bool}")]
+        [Authorize(Roles = "admin")]
+        [HttpPatch("update/{id:Guid}/is-available/{isAvailable:bool}")]
 		public async Task<ActionResult> PatchTimeSlot([FromRoute] Guid id, [FromRoute] bool isAvailable)
 		{
 			var timeSlot = await context.TimeSlots.FirstOrDefaultAsync(t => t.Id == id);

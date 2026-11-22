@@ -4,6 +4,7 @@ using MediCore_API.Domain.Interfaces.Iservices;
 using MediCore_API.Infrastructure.Data;
 using MediCore_Library.Models.DTOs.DTO_Entities;
 using MediCore_Library.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,6 +25,7 @@ namespace MediCore_API.WebAPI.Controllers
 			this.timeSlotHandler = timeSlotHandler;
         }
 
+        [Authorize(Roles = "admin")]
         [HttpGet]
         public async Task<ActionResult<List<ScheduleDTO>>> GetAllSchedules()
         {
@@ -33,6 +35,7 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(schedules);
 		}
 
+        [Authorize(Roles = "admin")]
         [HttpGet("doctor/{id:Guid}")]
         public async Task<ActionResult<List<ScheduleDTO>>> GetDoctorSchedules([FromRoute] Guid id)
         {
@@ -43,6 +46,7 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(schedules);
 		}
 
+        [Authorize(Roles = "admin")]
         [HttpGet("{id:Guid}")]
         public async Task<ActionResult<ScheduleDTO>> GetSchedule([FromRoute] Guid id)
         {
@@ -53,6 +57,7 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(schedule);
 		}
 
+        [Authorize(Roles = "admin")]
         [HttpPost]
         public async Task<ActionResult> PostSchedule([FromBody] ScheduleDTO dto)
         {
@@ -68,6 +73,7 @@ namespace MediCore_API.WebAPI.Controllers
 			return Created();
 		}
 
+        [Authorize(Roles = "admin")]
         [HttpDelete("{id:Guid}")]
         public async  Task<ActionResult> DeleteSchedule([FromRoute] Guid id)
         {

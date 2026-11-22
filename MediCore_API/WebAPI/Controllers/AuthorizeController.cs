@@ -1,5 +1,6 @@
 ﻿using MediCore_API.Domain.Interfaces.IRepositories;
 using MediCore_Library.Models.Identities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MediCore_API.WebAPI.Controllers
@@ -8,7 +9,7 @@ namespace MediCore_API.WebAPI.Controllers
 	[ApiController]
 	public class AuthorizeController(IAuthorizeRep authRepo) : ControllerBase
 	{
-		//[Authorize(Roles = "admin")]
+		[Authorize(Roles = "admin")]
 		[HttpPost("register/doctor")]
 		public async Task<ActionResult> RegisterDoctor([FromBody] Register request)
 		{
@@ -16,7 +17,7 @@ namespace MediCore_API.WebAPI.Controllers
 			return result.IsSuccess ? Created() : BadRequest(result.Error.Description);
 		}
 
-		//[Authorize(Roles = "admin, doctor, nurse")]
+		[Authorize(Roles = "admin, doctor, nurse")]
 		[HttpPost("register/patient")]
 		public async Task<ActionResult> RegisterPatient([FromBody] Register request)
 		{
@@ -24,7 +25,7 @@ namespace MediCore_API.WebAPI.Controllers
 			return result.IsSuccess ? Created() : BadRequest(result.Error.Description);
 		}
 
-		//[Authorize(Roles = "admin")]
+		[Authorize(Roles = "admin")]
 		[HttpPost("register/nurse")]
 		public async Task<ActionResult> RegisterNurse([FromBody] Register request)
 		{
@@ -32,7 +33,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return result.IsSuccess ? Created() : BadRequest(result.Error.Description);
 		}
 
-		[HttpPost("login")]
+        [Authorize(Roles = "admin")]
+        [HttpPost("login")]
 		public async Task<ActionResult<LoginResponse>> Login([FromBody] Login request)
 		{
 			var result = await authRepo.Login(request);

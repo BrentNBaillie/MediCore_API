@@ -3,6 +3,7 @@ using AutoMapper.QueryableExtensions;
 using MediCore_API.Infrastructure.Data;
 using MediCore_Library.Models.DTOs.DTO_Entities;
 using MediCore_Library.Models.Identities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -24,7 +25,8 @@ namespace MediCore_API.WebAPI.Controllers
 			this.userManager = userManager;
 		}
 
-		[HttpGet]
+        [Authorize(Roles = "admin")]
+        [HttpGet]
 		public async Task<ActionResult<List<NurseDTO>>> GetAllStaff()
 		{
 			var nurse = await context.Nurses
@@ -33,7 +35,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(nurse);
 		}
 
-		[HttpGet("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("{id:Guid}")]
 		public async Task<ActionResult<NurseDTO>> GetStaffMember([FromRoute] Guid id)
 		{
 			var nurse = await context.Nurses
@@ -43,7 +46,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(nurse);
 		}
 
-		[HttpPatch]
+        [Authorize(Roles = "admin")]
+        [HttpPatch]
 		public async Task<ActionResult> PatchStaffMember([FromBody] NurseDTO dto)
 		{
 			if (dto is null) return BadRequest("Invalid Staff Data");
@@ -57,7 +61,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok("Staff Member Updated");
 		}
 
-		[HttpDelete("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpDelete("{id:Guid}")]
 		public async Task<ActionResult> DeleteStaffMember([FromRoute] Guid id)
 		{
 			var nurse = await context.Nurses.FirstOrDefaultAsync(s => s.Id == id);

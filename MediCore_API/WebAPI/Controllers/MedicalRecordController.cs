@@ -2,6 +2,7 @@
 using AutoMapper.QueryableExtensions;
 using MediCore_API.Infrastructure.Data;
 using MediCore_Library.Models.DTOs.DTO_Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,7 +21,8 @@ namespace MediCore_API.WebAPI.Controllers
 			this.mapper = mapper;
 		}
 
-		[HttpGet]
+        [Authorize(Roles = "admin")]
+        [HttpGet]
 		public async Task<ActionResult<List<MedicalRecordDTO>>> GetAllMedicalRecords()
 		{
 			var records = await context.MedicalRecords
@@ -29,7 +31,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(records);
 		}
 
-		[HttpGet("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("{id:Guid}")]
 		public async Task<ActionResult<MedicalRecordDTO>> GetMedicalRecord([FromRoute] Guid id)
 		{
 			var record = await context.MedicalRecords
@@ -40,7 +43,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(record);
 		}
 
-		[HttpGet("patient/{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("patient/{id:Guid}")]
 		public async Task<ActionResult<MedicalRecordDTO>> GetPatientMedicalRecord([FromRoute] Guid id)
 		{
 			var record = await context.MedicalRecords

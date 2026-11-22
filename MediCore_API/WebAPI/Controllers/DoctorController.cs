@@ -3,6 +3,7 @@ using AutoMapper.QueryableExtensions;
 using MediCore_API.Infrastructure.Data;
 using MediCore_Library.Models.DTOs.DTO_Entities;
 using MediCore_Library.Models.Identities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -24,7 +25,8 @@ namespace MediCore_API.WebAPI.Controllers
 			this.userManager = userManager;
 		}
 
-		[HttpGet]
+        [Authorize(Roles = "admin")]
+        [HttpGet]
 		public async Task<ActionResult<List<DoctorDTO>>> GetAllDoctors()
 		{
 			var doctors = await context.Doctors
@@ -33,7 +35,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(doctors);
 		}
 
-		[HttpGet("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("{id:Guid}")]
 		public async Task<ActionResult<DoctorDTO>> GetDoctor([FromRoute] Guid id)
 		{
 			var doctor = await context.Doctors
@@ -44,13 +47,15 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(doctor);
 		}
 
-		[HttpGet("count")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("count")]
 		public async Task<ActionResult<int>> GetDoctorCount()
 		{
 			return Ok(await context.Doctors.CountAsync());
 		}
 
-		[HttpPatch]
+        [Authorize(Roles = "admin")]
+        [HttpPatch]
 		public async Task<ActionResult> PatchDoctor([FromBody] DoctorDTO dto)
 		{
 			var doctor = await context.Doctors.FirstOrDefaultAsync(d => d.Id == dto.Id);

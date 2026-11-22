@@ -4,6 +4,7 @@ using MediCore_API.Domain.Interfaces.Iservices;
 using MediCore_API.Infrastructure.Data;
 using MediCore_Library.Models.DTOs.DTO_Entities;
 using MediCore_Library.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,7 +25,8 @@ namespace MediCore_API.WebAPI.Controllers
 			this.validate = validate;
 		}
 
-		[HttpGet]
+        [Authorize(Roles = "admin")]
+        [HttpGet]
 		public async Task<ActionResult<List<MedicineDTO>>> GetAllMedicine()
 		{
 			var medicines = await context.Medicines
@@ -33,7 +35,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(medicines);
 		}
 
-		[HttpGet("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("{id:Guid}")]
 		public async Task<ActionResult<MedicineDTO>> GetMedicine([FromRoute] Guid id)
 		{
 			var medicine = await context.Medicines.FirstOrDefaultAsync(m => m.Id == id);
@@ -41,7 +44,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(mapper.Map<MedicineDTO>(medicine));
 		}
 
-		[HttpPost]
+        [Authorize(Roles = "admin")]
+        [HttpPost]
 		public async Task<ActionResult> PostMedicine([FromBody] MedicineDTO dto)
 		{
 			if (!validate.MedicineIsValid(dto)) return BadRequest("Invalid Medicine Data");
@@ -50,7 +54,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Created();
 		}
 
-		[HttpPatch]
+        [Authorize(Roles = "admin")]
+        [HttpPatch]
 		public async Task<ActionResult> PatchMedicine([FromBody] MedicineDTO dto)
 		{
 			if (dto is null) return BadRequest("Invalid Medicine Data");
@@ -65,7 +70,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok("Medicine Updated");
 		}
 
-		[HttpDelete("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpDelete("{id:Guid}")]
 		public async Task<ActionResult> DeleteMedicine([FromRoute] Guid id)
 		{
 			var medicine = await context.Medicines.FindAsync(id);

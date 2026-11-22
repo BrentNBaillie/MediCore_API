@@ -4,6 +4,7 @@ using MediCore_API.Domain.Interfaces.Iservices;
 using MediCore_API.Infrastructure.Data;
 using MediCore_Library.Models.DTOs.DTO_Entities;
 using MediCore_Library.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,7 +25,8 @@ namespace MediCore_API.WebAPI.Controllers
 			this.validate = validate;
 		}
 
-		[HttpGet]
+        [Authorize(Roles = "admin")]
+        [HttpGet]
 		public async Task<ActionResult<List<FeedbackDTO>>> GetAllFeedback()
 		{
 			var feedbacks = await context.Feedbacks
@@ -33,7 +35,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(feedbacks);
 		}
 
-		[HttpGet("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("{id:Guid}")]
 		public async Task<ActionResult<FeedbackDTO>> GetFeedback([FromRoute] Guid id)
 		{
 			var feedback = await context.Feedbacks
@@ -44,7 +47,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(feedback);
 		}
 
-		[HttpGet("patient/{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("patient/{id:Guid}")]
 		public async Task<ActionResult<List<FeedbackDTO>>> GetPatientFeedbacks(Guid id)
 		{
 			var feedbacks = await context.Feedbacks
@@ -56,7 +60,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(feedbacks);
 		}
 
-		[HttpPost]
+        [Authorize(Roles = "admin")]
+        [HttpPost]
 		public async Task<ActionResult> PostFeedback([FromBody] FeedbackDTO dto)
 		{
 			if (!validate.FeedbackIsValid(dto)) return BadRequest("Invalid Feedback Data");
@@ -67,7 +72,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Created();
 		}
 
-		[HttpPatch]
+        [Authorize(Roles = "admin")]
+        [HttpPatch]
 		public async Task<ActionResult> PatchFeedback([FromBody] FeedbackDTO dto)
 		{
 			var feedback = await context.Feedbacks.FirstOrDefaultAsync(f => f.Id == dto.Id);
@@ -81,7 +87,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok();
 		}
 
-		[HttpDelete("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpDelete("{id:Guid}")]
 		public async Task<ActionResult> DeleteFeedback([FromRoute] Guid id)
 		{
 			var feedback = await context.Feedbacks.FindAsync(id);

@@ -4,6 +4,7 @@ using MediCore_API.Domain.Interfaces.Iservices;
 using MediCore_API.Infrastructure.Data;
 using MediCore_Library.Models.DTOs.DTO_Entities;
 using MediCore_Library.Models.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,6 +18,7 @@ namespace MediCore_API.WebAPI.Controllers
 		private readonly IMapper mapper;
 		private readonly IModelValidation validate;
 
+
 		public AppointmentController(MediCoreContext context, IMapper mapper, IModelValidation validate)
 		{
 			this.context = context;
@@ -24,7 +26,8 @@ namespace MediCore_API.WebAPI.Controllers
 			this.validate = validate;
 		}
 
-		[HttpGet]
+        [Authorize(Roles = "admin")]
+        [HttpGet]
 		public async Task<ActionResult<List<AppointmentDTO>>> GetAllAppointments()
 		{
 			var appointments = await context.Appointments
@@ -33,7 +36,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(appointments);
 		}
 
-		[HttpGet("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("{id:Guid}")]
 		public async Task<ActionResult<AppointmentDTO>> GetAppointment([FromRoute] Guid id)
 		{
 			var appointment = await context.Appointments
@@ -43,7 +47,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(appointment);
 		}
 
-		[HttpGet("doctor/{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("doctor/{id:Guid}")]
 		public async Task<ActionResult<List<AppointmentDTO>>> GetDoctorAppointments([FromRoute] Guid id)
 		{
 			if (!await context.Doctors.AnyAsync(d => d.Id == id)) return NotFound("Doctor Not Found");
@@ -60,7 +65,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(appointments);
 		}
 
-		[HttpGet("patient/{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("patient/{id:Guid}")]
 		public async Task<ActionResult<List<AppointmentDTO>>> GetPatientAppointments([FromRoute] Guid id)
 		{
 			if (!await context.Patients.AnyAsync(p => p.Id == id)) return NotFound("Patient Not Found");
@@ -76,7 +82,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(appointments);
 		}
 
-		[HttpPost]
+        [Authorize(Roles = "admin")]
+        [HttpPost]
 		public async Task<ActionResult> PostAppointment([FromBody] AppointmentDTO dto)
 		{
 			if (dto is null) return BadRequest("Appointment Data Null.");
@@ -88,7 +95,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Created();
 		}
 
-		[HttpPatch]
+        [Authorize(Roles = "admin")]
+        [HttpPatch]
 		public async Task<ActionResult> PatchAppointment([FromBody] AppointmentDTO dto)
 		{
 			if (dto is null) return BadRequest("Appointment Data Null.");
@@ -104,7 +112,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok();
 		}
 
-		[HttpDelete("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpDelete("{id:Guid}")]
 		public async Task<ActionResult> DeleteAppointment([FromRoute] Guid id)
 		{
 			var appointment = await context.Appointments.FindAsync(id);

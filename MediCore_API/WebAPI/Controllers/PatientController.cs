@@ -3,6 +3,7 @@ using AutoMapper.QueryableExtensions;
 using MediCore_API.Infrastructure.Data;
 using MediCore_Library.Models.DTOs.DTO_Entities;
 using MediCore_Library.Models.Identities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -24,6 +25,7 @@ namespace MediCore_API.WebAPI.Controllers
 			this.userManager = userManager;
         }
 
+        [Authorize(Roles = "admin")]
         [HttpGet]
         public async Task<ActionResult<List<PatientDTO>>> GetAllPatients()
         {
@@ -34,6 +36,7 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(patients);
 		}
 
+        [Authorize(Roles = "admin")]
         [HttpGet("{id:Guid}")]
         public async Task<ActionResult<PatientDTO>> GetPatient([FromRoute] Guid id)
         {
@@ -44,6 +47,7 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(patient);
 		}
 
+        [Authorize(Roles = "admin")]
         [HttpPatch]
         public async Task<ActionResult> PatchPatient([FromBody] PatientDTO dto)
         {
@@ -61,7 +65,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok("Patient Updated");
 		}
 
-		[HttpPatch("{patientId:Guid}/set-address/{addressId:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpPatch("{patientId:Guid}/set-address/{addressId:Guid}")]
 		public async Task<ActionResult> SetPatientAddress([FromRoute] Guid patientId, [FromRoute] Guid addressId)
 		{
 			var patient = await context.Patients.FirstOrDefaultAsync(p => p.Id == patientId);
@@ -72,6 +77,7 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok("Patient Address Set");
 		}
 
+        [Authorize(Roles = "admin")]
         [HttpDelete("{id:Guid}")]
         public async Task<ActionResult> DeletePatient([FromRoute] Guid id)
         {

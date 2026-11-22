@@ -4,6 +4,7 @@ using MediCore_API.Infrastructure.Data;
 using MediCore_Library.Models.DTOs.DTO_Entities;
 using MediCore_Library.Models.Entities;
 using MediCore_Library.Models.Identities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -25,7 +26,8 @@ namespace MediCore_API.WebAPI.Controllers
 			this.userManager = userManager;
 		}
 
-		[HttpGet]
+        [Authorize(Roles = "admin")]
+        [HttpGet]
 		public async Task<ActionResult<List<ChatDTO>>> GetAllChats()
 		{
 			var chats = await context.Chats
@@ -35,7 +37,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(chats);
 		}
 
-		[HttpGet("user/{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("user/{id:Guid}")]
 		public async Task<ActionResult<List<ChatDTO>>> GetUserChats([FromRoute] Guid id)
 		{
 			var chats = await context.Chats
@@ -45,7 +48,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(chats);
 		}
 
-		[HttpGet("user/message/{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpGet("user/message/{id:Guid}")]
 		public async Task<ActionResult<ChatDTO>> GetChat([FromRoute] Guid id)
 		{
 			var chat = await context.Chats
@@ -63,7 +67,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok(chat);
 		}
 
-		[HttpPost("user/{sendId:Guid}/send-to/{receiveId:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpPost("user/{sendId:Guid}/send-to/{receiveId:Guid}")]
 		public async Task<ActionResult> SendMessage([FromRoute] Guid sendId, [FromRoute] Guid receiveId, [FromBody] MessageDTO message)
 		{
 			var chat = await context.Chats.Select(c => new Chat
@@ -95,7 +100,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Created();
 		}
 
-		[HttpDelete("{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpDelete("{id:Guid}")]
 		public async Task<ActionResult> DeleteChat([FromRoute] Guid id)
 		{
 			var chat = await context.Chats.Include(c => c.Messages).FirstOrDefaultAsync(c => c.Id == id);
@@ -106,7 +112,8 @@ namespace MediCore_API.WebAPI.Controllers
 			return Ok("Chat Deleted");
 		}
 
-		[HttpDelete("message/{id:Guid}")]
+        [Authorize(Roles = "admin")]
+        [HttpDelete("message/{id:Guid}")]
 		public async Task<ActionResult> DeleteMessage([FromRoute] Guid id)
 		{
 			var message = await context.Messages.FirstOrDefaultAsync(m => m.Id == id);
