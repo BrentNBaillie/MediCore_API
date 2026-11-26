@@ -1286,11 +1286,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Github Projects\\MediCore\\Model_Library\\MediCore_Library.csproj",
+      "projectUniqueName": "C:\\Github Projects\\Medicore\\MediCore_API\\Model_Library\\MediCore_Library.csproj",
       "projectName": "MediCore_Library",
-      "projectPath": "C:\\Github Projects\\MediCore\\Model_Library\\MediCore_Library.csproj",
+      "projectPath": "C:\\Github Projects\\Medicore\\MediCore_API\\Model_Library\\MediCore_Library.csproj",
       "packagesPath": "C:\\Users\\cools\\.nuget\\packages\\",
-      "outputPath": "C:\\Github Projects\\MediCore\\Model_Library\\obj\\",
+      "outputPath": "C:\\Github Projects\\Medicore\\MediCore_API\\Model_Library\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

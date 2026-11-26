@@ -2,6 +2,7 @@
 using MediCore_Library.Models.Identities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace MediCore_API.WebAPI.Controllers
 {
@@ -33,7 +34,7 @@ namespace MediCore_API.WebAPI.Controllers
 			return result.IsSuccess ? Created() : BadRequest(result.Error.Description);
 		}
 
-        [Authorize(Roles = "admin")]
+		[EnableRateLimiting("per-ip")]
         [HttpPost("login")]
 		public async Task<ActionResult<LoginResponse>> Login([FromBody] Login request)
 		{

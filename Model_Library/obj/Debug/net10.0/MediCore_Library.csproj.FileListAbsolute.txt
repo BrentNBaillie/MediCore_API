@@ -12,3 +12,17 @@ C:\Github Projects\MediCore\Model_Library\obj\Debug\net10.0\refint\MediCore_Libr
 C:\Github Projects\MediCore\Model_Library\obj\Debug\net10.0\MediCore_Library.pdb
 C:\Github Projects\MediCore\Model_Library\obj\Debug\net10.0\ref\MediCore_Library.dll
 C:\Github Projects\MediCore\Model_Library\obj\Debug\net10.0\MediCore.34C45C26.Up2Date
+C:\Github Projects\Medicore\MediCore_API\Model_Library\bin\Debug\net10.0\MediCore_Library.deps.json
+C:\Github Projects\Medicore\MediCore_API\Model_Library\bin\Debug\net10.0\MediCore_Library.dll
+C:\Github Projects\Medicore\MediCore_API\Model_Library\bin\Debug\net10.0\MediCore_Library.pdb
+C:\Github Projects\Medicore\MediCore_API\Model_Library\obj\Debug\net10.0\MediCore_Library.csproj.AssemblyReference.cache
+C:\Github Projects\Medicore\MediCore_API\Model_Library\obj\Debug\net10.0\MediCore_Library.GeneratedMSBuildEditorConfig.editorconfig
+C:\Github Projects\Medicore\MediCore_API\Model_Library\obj\Debug\net10.0\MediCore_Library.AssemblyInfoInputs.cache
+C:\Github Projects\Medicore\MediCore_API\Model_Library\obj\Debug\net10.0\MediCore_Library.AssemblyInfo.cs
+C:\Github Projects\Medicore\MediCore_API\Model_Library\obj\Debug\net10.0\MediCore_Library.csproj.CoreCompileInputs.cache
+C:\Github Projects\Medicore\MediCore_API\Model_Library\obj\Debug\net10.0\MediCore_Library.sourcelink.json
+C:\Github Projects\Medicore\MediCore_API\Model_Library\obj\Debug\net10.0\MediCore_Library.dll
+C:\Github Projects\Medicore\MediCore_API\Model_Library\obj\Debug\net10.0\refint\MediCore_Library.dll
+C:\Github Projects\Medicore\MediCore_API\Model_Library\obj\Debug\net10.0\MediCore_Library.pdb
+C:\Github Projects\Medicore\MediCore_API\Model_Library\obj\Debug\net10.0\ref\MediCore_Library.dll
+C:\Github Projects\Medicore\MediCore_API\Model_Library\obj\Debug\net10.0\MediCore.34C45C26.Up2Date

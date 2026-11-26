@@ -613,22 +613,6 @@
           "buildTransitive/netstandard2.0/Microsoft.Extensions.Configuration.Binder.targets": {}
         }
       },
-      "Microsoft.Extensions.Configuration.Json/10.0.4": {
-        "type": "package",
-        "compile": {
-          "lib/net10.0/_._": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/_._": {
-            "related": ".xml"
-          }
-        },
-        "build": {
-          "buildTransitive/net8.0/_._": {}
-        }
-      },
       "Microsoft.Extensions.DependencyInjection/11.0.0": {
         "type": "package",
         "dependencies": {
@@ -2882,37 +2866,6 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "Microsoft.Extensions.Configuration.Json/10.0.4": {
-      "sha512": "gn2Rf0dvIa6Sz/WJ5cNHhG/oUOT1yrHXd7Q0vCpXDlLsMuRqv9G5NBXFJbSh/ZRzSbvbOQWMV0amQS/3N0Fzzg==",
-      "type": "package",
-      "path": "microsoft.extensions.configuration.json/10.0.4",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "Icon.png",
-        "PACKAGE.md",
-        "THIRD-PARTY-NOTICES.TXT",
-        "buildTransitive/net461/Microsoft.Extensions.Configuration.Json.targets",
-        "buildTransitive/net462/_._",
-        "buildTransitive/net8.0/_._",
-        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.Configuration.Json.targets",
-        "lib/net10.0/Microsoft.Extensions.Configuration.Json.dll",
-        "lib/net10.0/Microsoft.Extensions.Configuration.Json.xml",
-        "lib/net462/Microsoft.Extensions.Configuration.Json.dll",
-        "lib/net462/Microsoft.Extensions.Configuration.Json.xml",
-        "lib/net8.0/Microsoft.Extensions.Configuration.Json.dll",
-        "lib/net8.0/Microsoft.Extensions.Configuration.Json.xml",
-        "lib/net9.0/Microsoft.Extensions.Configuration.Json.dll",
-        "lib/net9.0/Microsoft.Extensions.Configuration.Json.xml",
-        "lib/netstandard2.0/Microsoft.Extensions.Configuration.Json.dll",
-        "lib/netstandard2.0/Microsoft.Extensions.Configuration.Json.xml",
-        "lib/netstandard2.1/Microsoft.Extensions.Configuration.Json.dll",
-        "lib/netstandard2.1/Microsoft.Extensions.Configuration.Json.xml",
-        "microsoft.extensions.configuration.json.10.0.4.nupkg.sha512",
-        "microsoft.extensions.configuration.json.nuspec",
-        "useSharedDesignerContext.txt"
-      ]
-    },
     "Microsoft.Extensions.DependencyInjection/11.0.0": {
       "sha512": "KygQMITBDDPXw7+AAgdwQvVAaTXuDsc1iCAuvhO73ERxKX+d92cdbgZmpoYF7DIUq2hfs/yO2KD87uIreRy3MA==",
       "type": "package",
@@ -4135,7 +4088,6 @@
       "Microsoft.EntityFrameworkCore >= 10.0.4",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.4",
       "Microsoft.EntityFrameworkCore.Tools >= 10.0.4",
-      "Microsoft.Extensions.Configuration.Json >= 10.0.4",
       "Newtonsoft.Json >= 13.0.4",
       "Npgsql >= 10.0.3",
       "Npgsql.EntityFrameworkCore.PostgreSQL >= 10.0.3",
@@ -4158,11 +4110,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Github Projects\\MediCore\\MediCore_API\\MediCore_API.csproj",
+      "projectUniqueName": "C:\\Github Projects\\Medicore\\MediCore_API\\MediCore_API\\MediCore_API.csproj",
       "projectName": "MediCore_API",
-      "projectPath": "C:\\Github Projects\\MediCore\\MediCore_API\\MediCore_API.csproj",
+      "projectPath": "C:\\Github Projects\\Medicore\\MediCore_API\\MediCore_API\\MediCore_API.csproj",
       "packagesPath": "C:\\Users\\cools\\.nuget\\packages\\",
-      "outputPath": "C:\\Github Projects\\MediCore\\MediCore_API\\obj\\",
+      "outputPath": "C:\\Github Projects\\Medicore\\MediCore_API\\MediCore_API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -4185,8 +4137,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Github Projects\\MediCore\\Model_Library\\MediCore_Library.csproj": {
-              "projectPath": "C:\\Github Projects\\MediCore\\Model_Library\\MediCore_Library.csproj"
+            "C:\\Github Projects\\Medicore\\MediCore_API\\Model_Library\\MediCore_Library.csproj": {
+              "projectPath": "C:\\Github Projects\\Medicore\\MediCore_API\\Model_Library\\MediCore_Library.csproj"
             }
           }
         }
@@ -4237,10 +4189,6 @@
           "Microsoft.EntityFrameworkCore.Tools": {
             "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
             "suppressParent": "All",
-            "target": "Package",
-            "version": "[10.0.4, )"
-          },
-          "Microsoft.Extensions.Configuration.Json": {
             "target": "Package",
             "version": "[10.0.4, )"
           },
@@ -4735,16 +4683,6 @@
     }
   },
   "logs": [
-    {
-      "code": "NU1510",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "PackageReference Microsoft.Extensions.Configuration.Json will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.",
-      "libraryId": "Microsoft.Extensions.Configuration.Json",
-      "targetGraphs": [
-        "net10.0"
-      ]
-    },
     {
       "code": "NU1903",
       "level": "Warning",

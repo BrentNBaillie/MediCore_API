@@ -11,6 +11,7 @@ using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using System.Text;
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -41,10 +42,7 @@ builder.Services.AddAutoMapper(config =>
 
 builder.Services.AddControllers().AddJsonOptions(options =>
 {
-	// Add this to handle circular references
 	options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
-
-	// Optionally, you can configure more JSON serialization settings like enum converters and ignoring nulls
 	options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
 	options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
 	options.JsonSerializerOptions.DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.Never;
@@ -83,6 +81,22 @@ builder.Services.AddCors(options =>
 	});
 });
 
+builder.Services.AddRateLimiter(options =>
+{
+	options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+	options.AddPolicy("per-ip", context =>
+	{
+		var ip = context.Connection.RemoteIpAddress?.ToString() ?? "unkown";
+
+		return RateLimitPartition.GetFixedWindowLimiter(partitionKey: ip, factory: _ => 
+		new FixedWindowRateLimiterOptions
+		{
+			PermitLimit = 30,
+			Window = TimeSpan.FromMinutes(1),
+			QueueLimit = 0
+		});
+	});
+});
 
 var app = builder.Build();
 

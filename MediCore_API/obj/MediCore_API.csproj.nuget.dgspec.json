@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Github Projects\\MediCore\\MediCore_API\\MediCore_API.csproj": {}
+    "C:\\Github Projects\\Medicore\\MediCore_API\\MediCore_API\\MediCore_API.csproj": {}
   },
   "projects": {
-    "C:\\Github Projects\\MediCore\\MediCore_API\\MediCore_API.csproj": {
+    "C:\\Github Projects\\Medicore\\MediCore_API\\MediCore_API\\MediCore_API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Github Projects\\MediCore\\MediCore_API\\MediCore_API.csproj",
+        "projectUniqueName": "C:\\Github Projects\\Medicore\\MediCore_API\\MediCore_API\\MediCore_API.csproj",
         "projectName": "MediCore_API",
-        "projectPath": "C:\\Github Projects\\MediCore\\MediCore_API\\MediCore_API.csproj",
+        "projectPath": "C:\\Github Projects\\Medicore\\MediCore_API\\MediCore_API\\MediCore_API.csproj",
         "packagesPath": "C:\\Users\\cools\\.nuget\\packages\\",
-        "outputPath": "C:\\Github Projects\\MediCore\\MediCore_API\\obj\\",
+        "outputPath": "C:\\Github Projects\\Medicore\\MediCore_API\\MediCore_API\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -34,8 +34,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Github Projects\\MediCore\\Model_Library\\MediCore_Library.csproj": {
-                "projectPath": "C:\\Github Projects\\MediCore\\Model_Library\\MediCore_Library.csproj"
+              "C:\\Github Projects\\Medicore\\MediCore_API\\Model_Library\\MediCore_Library.csproj": {
+                "projectPath": "C:\\Github Projects\\Medicore\\MediCore_API\\Model_Library\\MediCore_Library.csproj"
               }
             }
           }
@@ -86,10 +86,6 @@
             "Microsoft.EntityFrameworkCore.Tools": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",
-              "target": "Package",
-              "version": "[10.0.4, )"
-            },
-            "Microsoft.Extensions.Configuration.Json": {
               "target": "Package",
               "version": "[10.0.4, )"
             },
@@ -583,14 +579,14 @@
         }
       }
     },
-    "C:\\Github Projects\\MediCore\\Model_Library\\MediCore_Library.csproj": {
+    "C:\\Github Projects\\Medicore\\MediCore_API\\Model_Library\\MediCore_Library.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Github Projects\\MediCore\\Model_Library\\MediCore_Library.csproj",
+        "projectUniqueName": "C:\\Github Projects\\Medicore\\MediCore_API\\Model_Library\\MediCore_Library.csproj",
         "projectName": "MediCore_Library",
-        "projectPath": "C:\\Github Projects\\MediCore\\Model_Library\\MediCore_Library.csproj",
+        "projectPath": "C:\\Github Projects\\Medicore\\MediCore_API\\Model_Library\\MediCore_Library.csproj",
         "packagesPath": "C:\\Users\\cools\\.nuget\\packages\\",
-        "outputPath": "C:\\Github Projects\\MediCore\\Model_Library\\obj\\",
+        "outputPath": "C:\\Github Projects\\Medicore\\MediCore_API\\Model_Library\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

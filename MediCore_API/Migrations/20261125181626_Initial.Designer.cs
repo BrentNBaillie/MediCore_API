@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace MediCore_API.Migrations
 {
     [DbContext(typeof(MediCoreContext))]
-    [Migration("20261118164934_Second")]
-    partial class Second
+    [Migration("20261125181626_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

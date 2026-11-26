@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "DrzCkbEYwd4=",
+  "dgSpecHash": "vynn7mQRMI8=",
   "success": true,
-  "projectFilePath": "C:\\Github Projects\\MediCore\\Model_Library\\MediCore_Library.csproj",
+  "projectFilePath": "C:\\Github Projects\\Medicore\\MediCore_API\\Model_Library\\MediCore_Library.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\cools\\.nuget\\packages\\microsoft.aspnetcore.cryptography.internal\\11.0.0\\microsoft.aspnetcore.cryptography.internal.11.0.0.nupkg.sha512",
     "C:\\Users\\cools\\.nuget\\packages\\microsoft.aspnetcore.cryptography.keyderivation\\11.0.0\\microsoft.aspnetcore.cryptography.keyderivation.11.0.0.nupkg.sha512",
